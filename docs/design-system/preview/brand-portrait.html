@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.bg { background: var(--paper); padding: 18px; border-radius: 8px; display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: center; }
+figure { margin: 0; }
+figure img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 24px 60px rgba(8,7,6,0.32); display: block; }
+figcaption { margin-top: 8px; font-size: 13px; color: var(--fg-muted); font-style: italic; font-family: var(--serif); }
+.notes { font-family: var(--sans); font-size: 13px; line-height: 1.6; color: var(--fg-text); }
+.notes h4 { margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+.notes p { margin: 0 0 8px; }
+.notes .tok { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: var(--fg-muted); }
+</style></head><body><div class="card" style="padding:0;border:none;background:transparent;">
+  <div class="bg">
+    <figure>
+      <img src="../assets/dj-lee-portrait.jpg" alt="DJ Lee, founder and ministry leader">
+      <figcaption>DJ Lee, founder and ministry leader.</figcaption>
+    </figure>
+    <div class="notes">
+      <h4>Photography is the iconography</h4>
+      <p>Warm, natural light. No filters. The portrait sets the tone — direct, calm, faith-led.</p>
+      <p>Used full-bleed in the hero, in polaroid accents at <code>rotate(-2deg)</code> and <code>rotate(3deg)</code>, and inside <code>--shadow-lift</code> figures in About.</p>
+      <p class="tok">.about-portrait img · radius 8px · shadow-lift</p>
+    </div>
+  </div>
+</div></body></html>

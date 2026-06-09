@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.form { background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 12px 32px rgba(8,7,6,0.18); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field--full { grid-column: 1 / -1; }
+.field label { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--ink); }
+.required { color: var(--red); }
+.field input, .field select { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); min-height: 44px; font-family: var(--serif); }
+.field .hint { font-family: var(--sans); font-size: 13px; color: var(--fg-muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 22px; border-radius: 8px; font-family: var(--sans); font-weight: 700; font-size: 16px; border: 2px solid transparent; background: var(--red); color: #fff; cursor: pointer; width: max-content; }
+</style></head><body><div class="card" style="padding:0;border:none;background:transparent;">
+  <div class="form">
+    <div class="field">
+      <label>Name <span class="required">*</span></label>
+      <input value="Pastor Michael Johnson">
+    </div>
+    <div class="field">
+      <label>Email <span class="required">*</span></label>
+      <input value="pmichael@greaterfaith.org">
+    </div>
+    <div class="field">
+      <label>Event type <span class="required">*</span></label>
+      <select><option>Worship Service</option></select>
+    </div>
+    <div class="field">
+      <label>Event date <span class="required">*</span></label>
+      <input value="2026-02-14">
+      <span class="hint">Saturday preferred for revivals.</span>
+    </div>
+    <div class="field field--full">
+      <button class="btn" type="button">Request Booking</button>
+    </div>
+  </div>
+</div></body></html>

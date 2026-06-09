@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.demo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+.box { background: var(--white); border: 1px solid var(--line); padding: 18px; min-height: 110px; display: flex; flex-direction: column; gap: 6px; }
+.s1 { box-shadow: 0 12px 32px rgba(8, 7, 6, 0.18); border-radius: 8px; }
+.s2 { box-shadow: 0 24px 60px rgba(8, 7, 6, 0.32); border-radius: 8px; }
+.title { font-family: var(--sans); font-size: 14px; font-weight: 800; color: var(--ink); }
+.tok { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: var(--fg-muted); }
+.use { font-family: var(--serif); font-size: 13px; color: var(--fg-text); margin-top: 6px; }
+</style></head><body><div class="card" style="background: var(--cream);">
+  <div class="demo">
+    <div class="box s1">
+      <span class="title">Default lift</span>
+      <span class="tok">--shadow · 0 12px 32px rgba(8,7,6,0.18)</span>
+      <span class="use">Event cards, service items, form, lanes, play-mark</span>
+    </div>
+    <div class="box s2">
+      <span class="title">Heavy lift</span>
+      <span class="tok">--shadow-lift · 0 24px 60px rgba(8,7,6,0.32)</span>
+      <span class="use">Hero accent polaroids, about-portrait figure</span>
+    </div>
+  </div>
+</div></body></html>

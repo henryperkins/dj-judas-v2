@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.bg { background: var(--ink); padding: 22px; border-radius: 8px; }
+.track { background: var(--ink-soft); border: 1px solid var(--gold); border-radius: 8px; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 10px; max-width: 280px; font-size: 15px; }
+.media { position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 4/3; background: linear-gradient(135deg, #3c1d07 0%, #16110d 100%); }
+.play { position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); box-shadow: 0 12px 32px rgba(8,7,6,0.18); }
+.play::before { content: ""; position: absolute; left: 17px; top: 13px; width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 13px solid var(--ink); }
+.yr { font-family: var(--sans); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--gold); margin: 0; }
+h3 { font-family: var(--sans); font-size: 22px; margin: 0; color: #fff; }
+.artist { margin: 0; color: var(--gold-soft); }
+.badge { align-self: flex-start; background: var(--red); color: #fff; padding: 2px 8px; border-radius: 8px; font-family: var(--sans); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; margin: 0; }
+.links { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.links a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 12px; border: 1px solid rgba(244,197,80,0.45); border-radius: 8px; color: var(--gold); font-weight: 700; text-decoration: none; font-family: var(--sans); font-size: 14px; background: rgba(244,197,80,0.06); }
+.col { display: flex; align-items: center; gap: 18px; }
+.notes { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: var(--gold-soft); line-height: 1.6; }
+.notes b { color: var(--gold); font-family: var(--sans); display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+</style></head><body><div class="card" style="padding:0;border:none;background:transparent;">
+  <div class="bg">
+    <div class="col">
+      <article class="track">
+        <div class="media"><span class="play"></span></div>
+        <p class="yr">2025</p>
+        <h3>Trust in God</h3>
+        <p class="artist">DJ Lee</p>
+        <p class="badge">Latest release</p>
+        <ul class="links">
+          <li><a>Listen on Spotify</a></li>
+        </ul>
+      </article>
+      <div class="notes">
+        <b>.track-card--latest</b>
+        Gold border denotes the<br>most recent release.<br>Play-mark is the system's<br>only circle (50%).<br>Streaming buttons use<br>6% gold over ink-soft.
+      </div>
+    </div>
+  </div>
+</div></body></html>

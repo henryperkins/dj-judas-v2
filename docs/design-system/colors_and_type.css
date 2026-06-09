@@ -1,0 +1,255 @@
+/* ============================================================
+   Judah DS — colors_and_type.css
+   Formalized tokens for thevoicesofjudah.com.
+   Plain CSS custom properties — no Sass, no Tailwind, no JS.
+   Source of truth: source/styles.css (extracted + scales formalized).
+   ============================================================ */
+
+:root {
+  /* ----- BRAND COLORS (preserved from source) ----- */
+  --ink:        #080706;   /* near-black, base dark surfaces */
+  --ink-soft:   #16110d;   /* card surfaces on dark sections */
+  --red:        #cf201b;   /* primary action / kicker accent */
+  --red-deep:   #9b1310;   /* primary hover */
+  --gold:       #f4c550;   /* highlights on dark, focus accent */
+  --gold-soft:  #f7dfb0;   /* secondary text on dark */
+  --cream:      #f5ead8;   /* section bg, header text on dark */
+  --paper:      #fffaf1;   /* page bg */
+  --wood:       #3c1d07;   /* tertiary dark surface (testimonials) */
+  --white:      #ffffff;
+  --focus:      #42a5ff;   /* a11y focus ring */
+
+  /* ----- SEMANTIC ROLES ----- */
+  --bg-page:        var(--paper);
+  --bg-section-alt: var(--cream);
+  --bg-dark:        var(--ink);
+  --bg-dark-2:      var(--ink-soft);
+  --bg-dark-3:      var(--wood);
+  --bg-card:        var(--white);
+
+  --fg-text:        #1c1712;        /* body text on light */
+  --fg-text-dark:   var(--cream);   /* body text on dark */
+  --fg-muted:       #6f6256;        /* secondary text on light */
+  --fg-muted-dark:  var(--gold-soft); /* secondary text on dark */
+  --fg-heading:     var(--ink);
+  --fg-accent:      var(--red);
+  --fg-accent-dark: var(--gold);
+
+  --line:           rgba(28, 23, 18, 0.16);   /* hairline on light */
+  --line-dark:      rgba(244, 197, 80, 0.18); /* hairline on dark */
+  --line-dark-strong: rgba(244, 197, 80, 0.45);
+
+  /* Legacy aliases kept for back-compat with source/styles.css */
+  --text:  var(--fg-text);
+  --muted: var(--fg-muted);
+
+  /* ----- TYPOGRAPHY: FAMILIES ----- */
+  --display: Impact, "Helvetica Neue Condensed", "Arial Narrow", sans-serif;
+  --sans:    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --serif:   Georgia, "Times New Roman", serif;
+
+  /* ----- TYPOGRAPHY: SIZE SCALE -----
+     Values extracted verbatim from existing component CSS.
+     Use these tokens going forward; do not invent new sizes. */
+  --text-2xs:     0.6875rem;  /* 11px — uppercase micro labels (brand meta, badges) */
+  --text-xs:      0.75rem;    /* 12px — tag pills, micro-kickers */
+  --text-sm:      0.8125rem;  /* 13px — section kickers */
+  --text-sm-md:   0.875rem;   /* 14px — caption / lane subhead */
+  --text-base-sm: 0.9375rem;  /* 15px — UI default (nav, form labels, footer) */
+  --text-base:    1rem;       /* 16px — body baseline, button text */
+  --text-md:      1.0625rem;  /* 17px — hero copy / about body */
+  --text-lg:      1.125rem;   /* 18px — section-lead, archive label */
+  --text-lg-2:    1.1875rem;  /* 19px — brand-mark name */
+  --text-xl:      1.25rem;    /* 20px — service h3 / event h3 */
+  --text-2xl:     1.375rem;   /* 22px — hero-tagline, featured testimonial */
+  --text-3xl:     1.5rem;     /* 24px — track h3 */
+  --text-4xl:     1.75rem;    /* 28px — proof-stat display number */
+  --text-5xl:     2rem;       /* 32px — social-stat display, sm h2 fallback */
+  --text-6xl:     2.5rem;     /* 40px — section h2 (display) */
+  --text-display: 4.5rem;     /* 72px — hero h1 */
+
+  /* ----- TYPOGRAPHY: WEIGHT ----- */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-heavy:    800;
+
+  /* ----- TYPOGRAPHY: LINE HEIGHT ----- */
+  --leading-tight:   1.0;   /* hero display */
+  --leading-snug:    1.05;  /* section h2 */
+  --leading-heading: 1.1;   /* brand-mark stacked */
+  --leading-normal:  1.4;   /* featured testimonial */
+  --leading-body:    1.5;   /* body baseline */
+  --leading-relaxed: 1.6;   /* event-card body, testimonial copy */
+
+  /* ----- TYPOGRAPHY: LETTER-SPACING -----
+     Used for the uppercase sans labels that punctuate the design. */
+  --tracking-normal: 0;
+  --tracking-tight-caps: 0.1em;   /* event tag pills */
+  --tracking-caps:       0.12em;  /* social labels, proof captions */
+  --tracking-loose-caps: 0.14em;  /* event date, badge */
+  --tracking-wide-caps:  0.18em;  /* section kickers, archive kicker */
+
+  /* ----- SPACING SCALE -----
+     Extracted from real usage. Step values are not strictly geometric —
+     the source uses half-steps (0.125, 0.625, 0.875, 1.125, 1.875 rem)
+     deliberately; keep them as named tokens, do not collapse. */
+  --space-0:    0;
+  --space-px:   1px;
+  --space-0-5:  0.125rem;  /*  2px */
+  --space-1:    0.25rem;   /*  4px */
+  --space-1-5:  0.375rem;  /*  6px */
+  --space-2:    0.5rem;    /*  8px */
+  --space-2-5:  0.625rem;  /* 10px */
+  --space-3:    0.75rem;   /* 12px */
+  --space-3-5:  0.875rem;  /* 14px */
+  --space-4:    1rem;      /* 16px — base step */
+  --space-4-5:  1.125rem;  /* 18px */
+  --space-5:    1.25rem;   /* 20px */
+  --space-6:    1.5rem;    /* 24px — section gutter */
+  --space-7:    1.75rem;   /* 28px */
+  --space-8:    2rem;      /* 32px */
+  --space-10:   2.5rem;    /* 40px — section-inner pad */
+  --space-12:   3rem;      /* 48px */
+  --space-16:   4rem;      /* 64px — vertical section rhythm */
+  --space-24:   6rem;      /* 96px — hero top pad */
+  --space-26:   6.5rem;    /* 104px — hero top pad (alt) */
+
+  /* ----- LAYOUT ----- */
+  --max:      1180px;       /* content max-width */
+  --header-h: 88px;         /* sticky header offset for scroll-margin */
+
+  /* ----- RADII ----- */
+  --radius:   8px;          /* sole rounding value across the system */
+  --radius-pill: 999px;     /* not present in source but reserved for future */
+
+  /* ----- BORDERS ----- */
+  --border-hairline:    1px solid var(--line);
+  --border-hairline-d:  1px solid var(--line-dark);
+  --border-emphasis:    2px solid var(--red);
+
+  /* ----- SHADOWS ----- */
+  --shadow:      0 12px 32px rgba(8, 7, 6, 0.18);   /* default card lift */
+  --shadow-lift: 0 24px 60px rgba(8, 7, 6, 0.32);   /* hero accent, portrait */
+
+  /* ----- Z-INDEX SCALE -----
+     Five tiers. The source uses 0, 1, 2, 50, 1000; named here so future
+     overlays (toasts, modals) can slot in without collisions. */
+  --z-base:        0;     /* default flow */
+  --z-content:     1;     /* hero overlay shade, in-section media */
+  --z-content-top: 2;     /* hero text above the shade */
+  --z-header:      50;    /* fixed site-header */
+  --z-modal:       100;   /* reserved — modal / drawer */
+  --z-toast:       500;   /* reserved — toast / banner */
+  --z-skip-link:   1000;  /* keyboard skip-link, always topmost */
+
+  /* ----- MOTION -----
+     The system uses one easing + two durations almost everywhere.
+     Reduced-motion override lives in source/styles.css. */
+  --ease:         ease;
+  --dur-fast:     120ms;
+  --dur-normal:   140ms;
+
+  /* ----- BREAKPOINTS (reference only — CSS vars don't drive @media) -----
+     bp-tablet: 1000px, bp-mobile: 760px */
+}
+
+/* ============================================================
+   SEMANTIC TYPOGRAPHY STYLES
+   Class-based, mirror the typographic roles already used on
+   the site. Apply to bare elements OR add to existing markup.
+   ============================================================ */
+
+.h-display,
+.judah-h1 {
+  font-family: var(--display);
+  font-size: var(--text-display);
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
+  margin: 0 0 var(--space-4);
+}
+
+.judah-h2 {
+  font-family: var(--display);
+  font-size: var(--text-6xl);
+  line-height: var(--leading-snug);
+  text-transform: uppercase;
+  margin: 0 0 var(--space-4);
+}
+
+.judah-h3 {
+  font-family: var(--sans);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-heavy);
+  color: var(--fg-heading);
+  margin: 0 0 var(--space-2);
+}
+
+.judah-kicker {
+  font-family: var(--sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide-caps);
+  color: var(--fg-accent);
+  margin: 0 0 var(--space-3);
+}
+
+.judah-lead {
+  font-family: var(--serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
+  color: var(--fg-muted);
+  max-width: 60ch;
+  margin: 0 0 var(--space-8);
+}
+
+.judah-body {
+  font-family: var(--serif);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--fg-text);
+}
+
+.judah-body-large {
+  font-family: var(--serif);
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+}
+
+.judah-tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--text-2xl);
+  color: var(--gold-soft);
+}
+
+.judah-eyebrow {
+  font-family: var(--sans);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide-caps);
+  color: var(--gold-soft);
+}
+
+.judah-ui-label {
+  font-family: var(--sans);
+  font-size: var(--text-base-sm);
+  font-weight: var(--weight-bold);
+  color: var(--fg-heading);
+}
+
+.judah-meta {
+  font-family: var(--sans);
+  font-size: var(--text-base-sm);
+  color: var(--fg-muted);
+}
+
+.judah-stat-display {
+  font-family: var(--display);
+  font-size: var(--text-5xl);
+  line-height: var(--leading-tight);
+  color: var(--fg-accent);
+}

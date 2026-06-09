@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.layout { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center; }
+.demo { width: 96px; height: 96px; background: var(--red); border-radius: 8px; box-shadow: 0 12px 32px rgba(8,7,6,0.18); }
+.demo--circle { width: 56px; height: 56px; background: var(--gold); border-radius: 50%; margin-top: 14px; box-shadow: 0 12px 32px rgba(8,7,6,0.18); position: relative; }
+.demo--circle::before { content: ""; position: absolute; left: 22px; top: 17px; width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 16px solid var(--ink); }
+.body h3 { font-family: var(--sans); font-size: 16px; font-weight: 800; margin: 0 0 6px; color: var(--ink); }
+.body p { font-family: var(--serif); font-size: 14px; line-height: 1.5; color: var(--fg-text); margin: 0 0 4px; }
+.body .tok { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: var(--fg-muted); }
+</style></head><body><div class="card">
+  <div class="layout">
+    <div>
+      <div class="demo"></div>
+      <div class="demo--circle"></div>
+    </div>
+    <div class="body">
+      <h3>One radius, one circle</h3>
+      <p><strong>--radius: 8px</strong> applies uniformly to buttons, cards, fields, tags, lanes, polaroid accents, and form inputs.</p>
+      <p>The <strong>play-mark</strong> is the system's only circle (<code>border-radius: 50%</code>). Do not introduce a second corner value.</p>
+      <p class="tok">--radius · 8px &nbsp;·&nbsp; --radius-pill · 999px (reserved)</p>
+    </div>
+  </div>
+</div></body></html>

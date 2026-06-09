@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="logo logo--duo" viewBox="0 0 520 154" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">DJ Lee &amp; Voices of Judah</title>
+  <desc id="logo-desc">Gospel-inspired DJ Lee and Voices of Judah wordmark with a church-window arch, warm gold ampersand, and red choir ribbon.</desc>
+  <defs>
+    <linearGradient id="sanctuary-gold" x1="176" x2="342" y1="16" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f7dfb0"/>
+      <stop offset="0.46" stop-color="#f4c550"/>
+      <stop offset="1" stop-color="#b97820"/>
+    </linearGradient>
+    <radialGradient id="sanctuary-glow" cx="50%" cy="38%" r="58%">
+      <stop offset="0" stop-color="#f4c550" stop-opacity=".3"/>
+      <stop offset=".58" stop-color="#f4c550" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#f4c550" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g fill="none" fill-rule="evenodd">
+    <ellipse class="accent logo__glow" cx="260" cy="72" rx="150" ry="58" fill="url(#sanctuary-glow)"/>
+    <path class="accent logo__arch" d="M178 124V75C178 38 213 15 260 15s82 23 82 60v49" stroke="#f4c550" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+    <path class="accent logo__arch-inner" d="M203 123V78C203 53 228 35 260 35s57 18 57 43v45" stroke="#f7dfb0" stroke-width="1.35" stroke-linecap="round" opacity=".62"/>
+    <path class="accent logo__pane" d="M260 28v96M204 78h112M218 49l84 84M302 49l-84 84" stroke="#f4c550" stroke-width="1.1" stroke-linecap="round" opacity=".32"/>
+    <text class="accent logo__amp" x="260" y="118" fill="url(#sanctuary-gold)" font-family="Georgia, 'Times New Roman', serif" font-size="124" font-weight="700" text-anchor="middle" opacity=".86">&amp;</text>
+    <text class="main logo__wordmark" x="260" y="78" fill="#f5ead8" font-family="Georgia, 'Times New Roman', serif" font-size="73" font-weight="700" letter-spacing="4" text-anchor="middle">DJ LEE</text>
+    <path class="accent logo__crown-line" d="M126 88H394" stroke="#f4c550" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>
+    <path class="accent logo__ribbon" d="M86 101H434L420 130H100Z" fill="#cf201b" opacity=".96"/>
+    <path class="accent logo__ribbon-edge" d="M100 130H420" stroke="#f4c550" stroke-width="1.5" stroke-linecap="round" opacity=".74"/>
+    <text class="main logo__submark" x="260" y="121" fill="#fffaf1" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="800" letter-spacing="6.2" text-anchor="middle">VOICES OF JUDAH</text>
+  </g>
+</svg>

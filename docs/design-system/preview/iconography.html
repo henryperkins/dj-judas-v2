@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.icon { display:inline-block;width:1em;height:1em;background-color:currentColor;
+  -webkit-mask:var(--icon-url) center/contain no-repeat; mask:var(--icon-url) center/contain no-repeat;
+  vertical-align:-0.15em; }
+.policy { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.col { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+.col h4 { margin: 0 0 10px; font-family: var(--sans); font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+.col ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-family: var(--serif); font-size: 14px; line-height: 1.5; color: var(--ink); }
+.col li { display: flex; align-items: center; gap: 12px; }
+.col .icon { font-size: 22px; color: var(--red); }
+.col img { width: 22px; height: 22px; vertical-align: -6px; }
+.note { margin-top: 14px; font-family: var(--sans); font-size: 12px; color: var(--fg-muted); line-height: 1.6; }
+.note b { color: var(--ink); }
+</style></head><body><div class="card">
+  <div class="policy">
+    <div class="col">
+      <h4>Monochrome \u2014 Heroicons solid</h4>
+      <ul>
+        <li><span class="icon" style="--icon-url:url(../assets/icons/calendar.svg)"></span> Recolors via <code>currentColor</code></li>
+        <li><span class="icon" style="--icon-url:url(../assets/icons/map-pin.svg)"></span> CSS mask, single SVG file</li>
+        <li><span class="icon" style="--icon-url:url(../assets/icons/musical-note.svg)"></span> 24px viewBox, solid filled</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Brand marks \u2014 multi-color</h4>
+      <ul>
+        <li><img src="../assets/icons/brands/spotify.svg"> Spotify <span style="color:var(--fg-muted);font-size:12px;">#1DB954</span></li>
+        <li><img src="../assets/icons/brands/facebook.svg"> Facebook <span style="color:var(--fg-muted);font-size:12px;">#1877F2</span></li>
+        <li><img src="../assets/icons/brands/apple-music.svg"> Apple Music</li>
+        <li><img src="../assets/icons/brands/instagram.svg"> Instagram</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note"><b>Still no emoji.</b> Play-mark, hamburger bars, and the required <code>*</code> stay as CSS / text \u2014 they're brand idioms, not icons.</p>
+</div></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+.swatch { padding: 18px 20px; border-radius: 8px; min-height: 110px; display: flex; flex-direction: column; justify-content: space-between; }
+.swatch .label { font-family: var(--sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; }
+.swatch .desc { font-family: var(--serif); font-size: 13px; line-height: 1.5; }
+.s--gold-stripe { background: var(--ink-soft); border-left: 4px solid var(--gold); color: var(--cream); }
+.s--gold-stripe .label { color: var(--gold); }
+.s--red-stripe { background: #fff; border-left: 4px solid var(--red); color: var(--ink); box-shadow: 0 12px 32px rgba(8,7,6,0.18); }
+.s--red-stripe .label { color: var(--red); }
+.note { margin-top: 14px; font-family: var(--sans); font-size: 12px; color: var(--fg-muted); line-height: 1.6; }
+.note b { color: var(--ink); }
+</style></head><body><div class="card">
+  <div class="row">
+    <div class="swatch s--gold-stripe">
+      <span class="label">Gold stripe · 4px</span>
+      <span class="desc">Featured testimonial only. Dark surface, gold accent.</span>
+    </div>
+    <div class="swatch s--red-stripe">
+      <span class="label">Red stripe · 4px</span>
+      <span class="desc">Events-empty callout only. Light surface, red accent.</span>
+    </div>
+  </div>
+  <p class="note"><b>Accent stripes are reserved.</b> Two callouts in the entire system use a 4px <code>border-left</code> accent. Do not generalize this pattern to other cards — the warm-modern card baseline is hairline border only.</p>
+</div></body></html>

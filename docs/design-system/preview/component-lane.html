@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.icon { display:inline-block;width:1em;height:1em;background-color:currentColor;
+  -webkit-mask:var(--icon-url) center/contain no-repeat; mask:var(--icon-url) center/contain no-repeat;
+  vertical-align:-0.15em; }
+.bg { background: var(--cream); padding: 18px; border-radius: 8px; }
+.lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lane { position: relative; display: flex; flex-direction: column; gap: 4px; text-decoration: none; padding: 16px 48px 16px 56px; border-radius: 8px; background: var(--white); border: 1px solid var(--line); }
+.lane__icon { position:absolute; left:18px; top:50%; transform:translateY(-50%); font-size:24px; color:var(--red); }
+.lane::after { content: "→"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-family: var(--sans); font-weight: 800; color: var(--red); }
+.lane strong { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--red); letter-spacing: 0.04em; text-transform: uppercase; }
+.lane span { font-size: 14px; color: var(--fg-muted); font-family: var(--serif); }
+</style></head><body><div class="card" style="padding:0;border:none;background:transparent;">
+  <div class="bg">
+    <div class="lanes">
+      <a class="lane"><span class="lane__icon icon" style="--icon-url:url(../assets/icons/ticket.svg)"></span><strong>Book the Ministry</strong><span>Quick form, 24hr response</span></a>
+      <a class="lane"><span class="lane__icon icon" style="--icon-url:url(../assets/icons/archive.svg)"></span><strong>Past Performances</strong><span>Archive of recent ministry events</span></a>
+      <a class="lane"><span class="lane__icon icon" style="--icon-url:url(../assets/icons/musical-note.svg)"></span><strong>Stream Music</strong><span>Spotify, Apple Music, SoundCloud</span></a>
+      <a class="lane"><span class="lane__icon icon" style="--icon-url:url(../assets/icons/bell.svg)"></span><strong>Latest Updates</strong><span>Facebook and Instagram</span></a>
+    </div>
+  </div>
+</div></body></html>

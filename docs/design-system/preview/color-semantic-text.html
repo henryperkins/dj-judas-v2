@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.side { padding: 18px 20px; min-height: 140px; }
+.side--light { background: var(--paper); }
+.side--dark { background: var(--ink); }
+.side h4 { font-family: var(--sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 14px; font-weight: 800; }
+.side--light h4 { color: var(--fg-muted); }
+.side--dark h4 { color: var(--gold-soft); }
+.row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-family: var(--serif); font-size: 14px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.1); }
+.side--dark .row { color: var(--cream); }
+.side--dark .dot { border-color: rgba(255,255,255,0.15); }
+.lbl { color: var(--fg-text); }
+.side--dark .lbl { color: var(--cream); }
+.mut { color: var(--fg-muted); font-size: 12px; }
+.side--dark .mut { color: var(--gold-soft); }
+</style></head><body><div class="card" style="padding: 0; border: none; background: transparent;">
+  <div class="split">
+    <div class="side side--light">
+      <h4>On light surfaces</h4>
+      <div class="row"><span class="dot" style="background:#1c1712"></span><span class="lbl">Text — #1c1712</span></div>
+      <div class="row"><span class="dot" style="background:#6f6256"></span><span class="lbl mut">Muted — #6f6256</span></div>
+      <div class="row"><span class="dot" style="background:#cf201b"></span><span class="lbl" style="color:#cf201b">Accent — Red</span></div>
+    </div>
+    <div class="side side--dark">
+      <h4>On dark surfaces</h4>
+      <div class="row"><span class="dot" style="background:#f5ead8"></span><span class="lbl">Text — Cream</span></div>
+      <div class="row"><span class="dot" style="background:#f7dfb0"></span><span class="lbl mut">Muted — Gold soft</span></div>
+      <div class="row"><span class="dot" style="background:#f4c550"></span><span class="lbl" style="color:#f4c550">Accent — Gold</span></div>
+    </div>
+  </div>
+</div></body></html>

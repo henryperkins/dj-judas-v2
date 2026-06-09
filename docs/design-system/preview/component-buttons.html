@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.field { background: var(--cream); padding: 22px; border-radius: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 8px; font-family: var(--sans); font-weight: 700; font-size: 16px; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform 120ms ease, background 120ms ease; }
+.btn--primary { background: var(--red); color: #fff; }
+.btn--primary:hover { background: var(--red-deep); transform: translateY(-1px); }
+.btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn--ghost:hover { background: rgba(8, 7, 6, 0.08); transform: translateY(-1px); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.row + .row { margin-top: 14px; }
+.note { margin-top: 14px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: var(--fg-muted); }
+</style></head><body><div class="card" style="padding: 0; border: none; background: transparent;">
+  <div class="field">
+    <div class="row">
+      <a class="btn btn--primary">Book the Ministry</a>
+      <a class="btn btn--ghost">Listen to Music</a>
+    </div>
+    <p class="note">.button.button--primary · red → red-deep on hover · translateY(-1px) · 120ms ease &nbsp;·&nbsp; .button.button--ghost (shown over light surface for legibility)</p>
+  </div>
+</div></body></html>

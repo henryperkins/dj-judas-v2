@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.bg { background: var(--cream); padding: 20px; border-radius: 8px; }
+.card-evt { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 32px rgba(8,7,6,0.18); display: flex; flex-direction: column; max-width: 380px; }
+.poster { width: 100%; height: 160px; background: linear-gradient(135deg, #3c1d07 0%, #16110d 60%, #cf201b 100%); position: relative; }
+.poster::after { content: "EVENT POSTER"; position: absolute; right: 14px; bottom: 12px; font-family: var(--sans); font-size: 10px; letter-spacing: 0.18em; color: rgba(247,223,176,0.65); }
+.body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 6px; }
+.date { font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px; font-weight: 700; color: var(--red); margin: 0; }
+.body h3 { font-family: var(--sans); font-size: 20px; margin: 2px 0; color: var(--ink); }
+.body p { margin: 0; font-size: 15px; color: var(--fg-muted); font-family: var(--serif); }
+.body .price { color: var(--ink); }
+.tags { list-style: none; padding: 0; margin: 6px 0 0; display: flex; gap: 6px; }
+.tags li { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; font-family: var(--sans); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--fg-muted); }
+</style></head><body><div class="card" style="padding:0;border:none;background:transparent;">
+  <div class="bg">
+    <article class="card-evt">
+      <div class="poster"></div>
+      <div class="body">
+        <p class="date">January 10, 2026 · 6:00 PM CST</p>
+        <h3>12th Anniversary Reunion Concert</h3>
+        <p>House of Hope Chicago, 752 E 114th St</p>
+        <p class="price">Tickets via House of Hope box office</p>
+        <ul class="tags"><li>Concert</li><li>Reunion</li><li>Chicago</li></ul>
+      </div>
+    </article>
+  </div>
+</div></body></html>

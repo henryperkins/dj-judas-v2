@@ -1,0 +1,75 @@
+/* Shared chrome for design-system preview cards.
+   Cards are ~700px wide, varying height. No titles — asset name renders outside the card. */
+@import url("../colors_and_type.css");
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: var(--serif);
+  color: var(--fg-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: block;
+}
+
+.card {
+  width: 700px;
+  box-sizing: border-box;
+  padding: 24px;
+  background: var(--paper);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.card--dark {
+  background: var(--ink);
+  color: var(--fg-text-dark);
+  border-color: var(--line-dark);
+}
+
+.card--wood {
+  background: var(--wood);
+  color: var(--fg-text-dark);
+  border-color: var(--line-dark);
+}
+
+.card--cream {
+  background: var(--cream);
+}
+
+.row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label-micro {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.card--dark .label-micro,
+.card--wood .label-micro { color: var(--gold-soft); }
+
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--fg-muted);
+}
+
+.card--dark .mono,
+.card--wood .mono { color: var(--gold-soft); }

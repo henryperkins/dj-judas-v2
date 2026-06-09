@@ -1,0 +1,21 @@
+# Cloudflare Wrangler local state
+.wrangler/
+
+# Playwright / MCP debugging artifacts
+.playwright-mcp/
+test-results/
+
+# Superpowers agent state
+.superpowers/
+
+# Local Claude settings (keep .claude/skills/ tracked)
+.claude/settings.local.json
+
+# Scratch
+tmp/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+node_modules/

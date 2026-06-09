@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.bg { background: var(--cream); padding: 22px; border-radius: 8px; }
+.summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 18px; padding: 20px 24px; background: #fff; border: 2px solid var(--red); border-radius: 8px; font-family: var(--sans); }
+.kicker { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--red); }
+.label { font-size: 18px; font-weight: 800; color: var(--ink); }
+.count { margin-left: auto; font-size: 14px; color: var(--fg-muted); font-weight: 600; }
+.count::after { content: " ▸"; margin-left: 6px; color: var(--red); }
+.empty { margin-top: 14px; padding: 18px 22px; background: #fff; border-left: 4px solid var(--red); border-radius: 8px; box-shadow: 0 12px 32px rgba(8,7,6,0.18); display: flex; flex-direction: column; gap: 2px; }
+.empty strong { font-family: var(--sans); font-size: 17px; color: var(--ink); }
+.empty span { color: var(--fg-muted); font-size: 15px; font-family: var(--serif); }
+</style></head><body><div class="card" style="padding:0;border:none;background:transparent;">
+  <div class="bg">
+    <div class="summary">
+      <span class="kicker">Past performances</span>
+      <span class="label">View past performances</span>
+      <span class="count">3 archived events</span>
+    </div>
+    <div class="empty">
+      <strong>No upcoming events yet</strong>
+      <span>Churches, families, and community partners can request a date through the booking form.</span>
+    </div>
+  </div>
+</div></body></html>

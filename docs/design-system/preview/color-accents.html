@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css"><style>
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.sw { border-radius: 8px; padding: 14px; min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); }
+.sw .name { font-family: var(--sans); font-size: 13px; font-weight: 800; letter-spacing: 0.04em; }
+.sw .hex { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; opacity: 0.85; }
+.sw--red { background: var(--red); color: #fff; border-color: transparent; }
+.sw--red-deep { background: var(--red-deep); color: #fff; border-color: transparent; }
+.sw--gold { background: var(--gold); color: var(--ink); border-color: transparent; }
+.sw--gold-soft { background: var(--gold-soft); color: var(--ink); border-color: transparent; }
+</style></head><body><div class="card">
+  <div class="swatches">
+    <div class="sw sw--red"><span class="name">Red</span><span class="hex">#cf201b · --red</span></div>
+    <div class="sw sw--red-deep"><span class="name">Red Deep</span><span class="hex">#9b1310 · --red-deep</span></div>
+    <div class="sw sw--gold"><span class="name">Gold</span><span class="hex">#f4c550 · --gold</span></div>
+    <div class="sw sw--gold-soft"><span class="name">Gold Soft</span><span class="hex">#f7dfb0 · --gold-soft</span></div>
+  </div>
+</div></body></html>

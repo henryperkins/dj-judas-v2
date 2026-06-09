@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "djlee-voices-of-judah",
+  "main": "./src/worker.js",
+  "compatibility_date": "2026-05-26",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "vars": {
+    "BOOKING_FROM": "booking@thevoicesofjudah.com",
+    "BOOKING_TO": "V.O.J@icloud.com,admin@thevoicesofjudah.com"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "send_email": [
+    {
+      "name": "BOOKING_EMAIL",
+      "allowed_destination_addresses": [
+        "V.O.J@icloud.com",
+        "admin@thevoicesofjudah.com"
+      ]
+    }
+  ]
+}
