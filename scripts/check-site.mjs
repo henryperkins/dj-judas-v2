@@ -266,6 +266,7 @@ if (existsSync(`${PUBLIC_DIR}/index.html`)) {
   if (!/<img class="hero-photo"[^>]+fetchpriority="high"/.test(html)) fail('hero image must have fetchpriority="high"');
   if (!/<img class="hero-photo-accent hero-photo-accent--worship"[^>]+loading="lazy"[^>]+decoding="async"/.test(html)) fail('worship hero accent must be lazy-loaded');
   if (!/<img class="hero-photo-accent hero-photo-accent--portrait"[^>]+loading="lazy"[^>]+decoding="async"/.test(html)) fail('portrait hero accent must be lazy-loaded');
+  if (!/<span class="hero-actions__separator" aria-hidden="true">&bull;<\/span>/.test(html)) fail('hero secondary action separator must be targetable for mobile wrapping');
   if ((html.match(/loading="lazy"/g) || []).length < 6) fail('below-fold images must use lazy loading');
   if ((html.match(/srcset="/g) || []).length < 6) fail('responsive images must include srcset');
   if ((html.match(/<details class="gallery-extra"/g) || []).length !== 1) fail('extra gallery images must be collapsed behind one details control');
@@ -361,6 +362,10 @@ if (existsSync(`${PUBLIC_DIR}/assets/css/styles.css`)) {
     fail('styles.css must include mono and duotone logo variant utilities');
   }
 
+  if (!/\.hero-photo-accent\s*\{[^}]*height:\s*auto/is.test(css)) {
+    fail('hero accent photos must let aspect-ratio override HTML image height attributes');
+  }
+
   if (!/@media \(prefers-reduced-motion:\s*no-preference\)[\s\S]*@keyframes logoIn/is.test(css)) {
     fail('logo micro-animation must be scoped to no-preference motion users');
   }
@@ -383,6 +388,22 @@ if (existsSync(`${PUBLIC_DIR}/assets/css/styles.css`)) {
 
   if (!/@media \(max-width: 760px\)[\s\S]*\.quick-lanes\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/i.test(css)) {
     fail('mobile quick lanes must use a compact 2x2 grid');
+  }
+
+  if (!/@media \(max-width: 820px\)[\s\S]*\.nav-toggle\s*\{[^}]*display:\s*inline-grid/is.test(css)) {
+    fail('tablet nav must switch to the fullscreen menu before the desktop CTA clips');
+  }
+
+  if (!/@media \(max-width: 820px\)[\s\S]*\.quick-lanes\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/i.test(css)) {
+    fail('tablet quick lanes must switch to a balanced 2x2 grid');
+  }
+
+  if (!/@media \(max-width: 420px\)[\s\S]*\.lane::after\s*\{[^}]*display:\s*none/is.test(css)) {
+    fail('narrow quick lanes must hide decorative arrows before labels collide');
+  }
+
+  if (!/@media \(max-width: 360px\)[\s\S]*\.quick-lanes\s*\{[^}]*grid-template-columns:\s*1fr/i.test(css)) {
+    fail('small-phone quick lanes must stack to preserve full labels');
   }
 
   if (!/@media \(max-width: 760px\)[\s\S]*\.lane\s*\{[^}]*min-height:\s*3rem/is.test(css)) {
@@ -419,6 +440,10 @@ if (existsSync(`${PUBLIC_DIR}/assets/css/styles.css`)) {
 
   if (!/@media \(max-width: 760px\)[\s\S]*\.nav-links\s*\{[^}]*-webkit-overflow-scrolling:\s*touch/i.test(css)) {
     fail('mobile menu overlay must preserve momentum scrolling on iOS');
+  }
+
+  if (!/@media \(max-width: 760px\)[\s\S]*\.hero-actions__separator\s*\{[^}]*display:\s*none/is.test(css)) {
+    fail('mobile hero action separator must hide when secondary links wrap');
   }
 
   if (!/body\.nav-open\s+\.nav-toggle__bar:nth-child\(1\)/.test(css)) {
