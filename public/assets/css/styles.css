@@ -223,6 +223,17 @@ img { max-width: 100%; display: block; }
   margin: 0 0 var(--space-8);
 }
 
+/* Prettier ragging on multi-line prose — avoids orphans and short last lines.
+   The body-copy counterpart to the text-wrap: balance already on headings. */
+.hero-copy,
+.section-lead,
+.service-item p,
+.about-copy p,
+.community-card p,
+.booking-copy p {
+  text-wrap: pretty;
+}
+
 /* Buttons */
 .button {
   display: inline-flex;
@@ -1101,8 +1112,9 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
 
 /* Release band: promotional band for the newest single, above #music */
 .release-band {
-  background: var(--ink);
+  background: var(--ink-soft);
   color: var(--cream);
+  border-bottom: 1px solid var(--line-dark);
 }
 
 .release-band__inner {
@@ -1438,6 +1450,16 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
   gap: var(--space-3-5);
 }
 
+/* The lead gallery surfaces two hero shots — keep them balanced so the 3-col
+   base doesn't leave an empty third cell. The full set behind "View full
+   gallery" (.gallery-grid--extra) stays 3-up. Scoped above the 1000px
+   breakpoint so the tablet/mobile collapse rules are untouched. */
+@media (min-width: 1001px) {
+  .gallery-grid:not(.gallery-grid--extra) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .gallery-item {
   margin: 0;
   border-radius: var(--radius);
@@ -1467,6 +1489,26 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
   color: var(--red);
 }
 
+/* Card lift — the system's hover idiom, already used by .lane, .button, and
+   .social-item. A 1px rise; the card's own shadow travels with it. Subtle
+   warmth, not a false click target. prefers-reduced-motion users land on the
+   end state instantly via the global override at the foot of this file. */
+.service-item,
+.event-card,
+.track-card,
+.gallery-item,
+.community-card {
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.service-item:hover,
+.event-card:hover,
+.track-card:hover,
+.gallery-item:hover,
+.community-card:hover {
+  transform: translateY(-1px);
+}
+
 /* Booking */
 .booking { background: var(--cream); }
 
@@ -1475,6 +1517,17 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
   grid-template-columns: 1fr 1.4fr;
   gap: var(--space-10);
   align-items: start;
+}
+
+/* The booking form runs taller than the intro copy, which otherwise left a
+   void in the lower-left. Pin the copy (and its trust list) so it tracks the
+   form on scroll, keeping the reassurance visible during form-fill. Desktop
+   only — the columns stack below 760px, where sticky would just hover. */
+@media (min-width: 761px) {
+  .booking-copy {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+  }
 }
 
 .booking h2 {
