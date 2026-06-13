@@ -933,29 +933,6 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
   gap: var(--space-5);
 }
 
-.music-platforms {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: calc(-1 * var(--space-4)) 0 var(--space-6);
-  font-family: var(--sans);
-}
-
-.music-platforms a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-width: 44px;
-  min-height: 44px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--line-dark-strong);
-  border-radius: var(--radius);
-  color: var(--gold);
-  font-weight: var(--weight-bold);
-  text-decoration: none;
-}
-
 .track-card {
   background: var(--ink-soft);
   border: var(--border-hairline-d);
@@ -1120,8 +1097,11 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
 
 .release-band__inner {
   display: grid;
-  grid-template-columns: minmax(0, 520px) 1fr;
-  gap: var(--space-8);
+  /* Art was 520px square against ~250px of copy, leaving the centered copy
+     stranded in ~130px of empty band top and bottom. A smaller square keeps
+     the release bold while bringing the row height closer to the copy. */
+  grid-template-columns: minmax(0, 420px) 1fr;
+  gap: var(--space-10);
   align-items: center;
 }
 
@@ -1562,6 +1542,32 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
 }
 
 .booking-trust li { margin-bottom: var(--space-2); }
+
+/* Worship photo anchoring the sticky intro column. The form runs far taller
+   than the copy on desktop, which otherwise leaves a tall void in the
+   lower-left; the photo fills it and warms an all-form section. Desktop-only,
+   since the columns stack on mobile and there is no void to fill. */
+.booking-aside {
+  margin: var(--space-8) 0 0;
+}
+
+.booking-aside img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.booking-aside figcaption {
+  margin-top: var(--space-3);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--text-md);
+  color: var(--muted);
+  text-wrap: pretty;
+}
 
 .booking-form {
   display: grid;
@@ -2036,6 +2042,9 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
   .booking-inner {
     grid-template-columns: 1fr;
   }
+
+  /* Columns stack here, so there is no void to fill — keep the form close. */
+  .booking-aside { display: none; }
 
   .about-proof {
     grid-template-columns: repeat(2, minmax(0, 1fr));
