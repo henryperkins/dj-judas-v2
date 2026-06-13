@@ -72,7 +72,7 @@ const requiredHtml = [
   'id="new-release"',
   'class="release-band"',
   'New release',
-  'Out April 30, 2026',
+  'Out now',
   'I&#39;m Saved',
   'I Love to Praise Him',
   'See all music',
