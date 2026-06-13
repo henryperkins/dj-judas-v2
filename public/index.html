@@ -195,22 +195,22 @@
           <h2 id="services-title">Ministry services</h2>
           <div class="service-grid">
             <article class="service-item">
-              <span class="service-item__icon icon icon--home" aria-hidden="true"></span>
+              <span class="service-item__icon" aria-hidden="true"><span class="icon icon--home"></span></span>
               <h3>Church Services</h3>
               <p>Anointed worship ministry for Sunday services, revivals, and special church events throughout Northwest Indiana.</p>
             </article>
             <article class="service-item">
-              <span class="service-item__icon icon icon--microphone" aria-hidden="true"></span>
+              <span class="service-item__icon" aria-hidden="true"><span class="icon icon--microphone"></span></span>
               <h3>Gospel Concerts &amp; Festivals</h3>
               <p>Dynamic performances for gospel concerts, community festivals, and Christian conferences.</p>
             </article>
             <article class="service-item">
-              <span class="service-item__icon icon icon--academic-cap" aria-hidden="true"></span>
+              <span class="service-item__icon" aria-hidden="true"><span class="icon icon--academic-cap"></span></span>
               <h3>Youth Choir Training</h3>
               <p>Mentoring and developing young voices in gospel music through workshops and masterclasses.</p>
             </article>
             <article class="service-item">
-              <span class="service-item__icon icon icon--heart" aria-hidden="true"></span>
+              <span class="service-item__icon" aria-hidden="true"><span class="icon icon--heart"></span></span>
               <h3>Special Occasions</h3>
               <p>Ministry through music for weddings, funerals, anniversaries, and milestone celebrations.</p>
             </article>
@@ -307,11 +307,6 @@
           <p class="section-kicker">Stream the catalog</p>
           <h2 id="music-title">Music</h2>
           <p class="section-lead">Choose your streaming platform. Stream or purchase to support the artist.</p>
-          <p class="music-platforms" aria-label="Primary streaming platforms">
-            <a aria-label="Spotify artist page" href="https://open.spotify.com/artist/5WICYLl8MXvOY2x3mkoSqK"><img class="brand-icon" src="assets/icons/brands/spotify.svg" alt="" aria-hidden="true"></a>
-            <a aria-label="Apple Music artist page" href="https://music.apple.com/us/artist/dj-lee/18270857"><img class="brand-icon" src="assets/icons/brands/apple-music.svg" alt="" aria-hidden="true"></a>
-            <a aria-label="SoundCloud artist page" href="https://soundcloud.com/dj-lee-voices-of-judah"><img class="brand-icon" src="assets/icons/brands/soundcloud.svg" alt="" aria-hidden="true"></a>
-          </p>
           <div class="track-grid">
             <article class="track-card track-card--latest">
               <a class="track-card__media track-card__media--cover" href="https://music.apple.com/us/album/hold-to-gods-unchanging-hand-single/1893379895" aria-label="Listen to Hold to God&#39;s Unchanging Hand on Apple Music">
@@ -533,6 +528,10 @@
               <li>Friendly fit conversation for ministry, wedding, funeral, revival, concert, and community bookings.</li>
               <li>Your info is only used to reply to your request.</li>
             </ul>
+            <figure class="booking-aside">
+              <img src="assets/media/worship-moment.jpg" srcset="assets/media/worship-moment-480.jpg 480w, assets/media/worship-moment.jpg 960w" sizes="(max-width: 760px) 100vw, 34vw" alt="Voices of Judah leading worship before a congregation" width="960" height="640" loading="lazy" decoding="async">
+              <figcaption>This is the worship we bring to your event.</figcaption>
+            </figure>
           </div>
           <form class="booking-form" action="/api/booking" method="post" data-booking-form>
             <p class="form-note field--full">Required fields marked with <span class="required-marker" aria-hidden="true">*</span></p>

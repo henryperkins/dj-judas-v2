@@ -416,6 +416,7 @@ Primary booking copy:
 - Share a few details and we'll get back within a day.
 - Let's plan your event.
 - Tell us a bit about the event. We'll reply within a day.
+- This is the worship we bring to your event. (caption under the booking intro photo)
 
 Booking details currently collected:
 
