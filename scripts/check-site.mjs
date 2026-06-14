@@ -302,6 +302,20 @@ if (existsSync(`${PUBLIC_DIR}/index.html`)) {
     fail('icon-only track platform links must keep accessible aria-labels');
   }
 
+  // Footer (sign-off marquee): display sign-off, consolidated brand marks, copyright, back-to-top.
+  if (!/<strong class="footer-wordmark">DJ Lee &amp; Voices of Judah<\/strong>/.test(html)) {
+    fail('footer must sign off with the ministry wordmark');
+  }
+  if (!/<div class="footer-social">[\s\S]*?brands\/spotify\.svg[\s\S]*?brands\/apple-music\.svg[\s\S]*?brands\/instagram\.svg[\s\S]*?brands\/facebook\.svg/.test(html)) {
+    fail('footer must surface the streaming and social brand marks');
+  }
+  if (!/&copy; \d{4} DJ Lee &amp; Voices of Judah/.test(html)) {
+    fail('footer must carry a copyright line');
+  }
+  if (!/<a class="footer-totop" href="#top">/.test(html)) {
+    fail('footer must include a back-to-top link to the page top');
+  }
+
   const schemaNodes = extractJsonLd(html).flatMap(flattenSchemaNodes);
   const websiteSchema = schemaNodes.find((node) => node['@type'] === 'WebSite');
   const musicGroupSchema = schemaNodes.find((node) => node['@type'] === 'MusicGroup');
@@ -484,6 +498,18 @@ if (existsSync(`${PUBLIC_DIR}/assets/css/styles.css`)) {
 
   if (!/\.booking-copy-button\s*\{[^}]*align-self:\s*flex-start/is.test(css)) {
     fail('booking copy fallback button must be styled');
+  }
+
+  if (!/\.footer-wordmark\s*\{[^}]*font-family:\s*var\(--display\)/is.test(css)) {
+    fail('footer sign-off wordmark must use the display type face');
+  }
+
+  if (!/\.footer-baseline\s*\{[^}]*border-top:\s*1px solid var\(--line-dark\)/is.test(css)) {
+    fail('footer baseline strip must be separated by the dark hairline');
+  }
+
+  if (!/\.footer-totop\s*\{[^}]*min-height:\s*44px/is.test(css)) {
+    fail('footer back-to-top must meet the 44px tap target contract');
   }
 }
 

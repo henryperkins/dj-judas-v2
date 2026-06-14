@@ -1693,7 +1693,7 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
   display: none;
 }
 
-/* Footer */
+/* Footer — sign-off marquee: display wordmark, utility columns, baseline strip. */
 .site-footer {
   background: var(--ink);
   color: var(--cream);
@@ -1701,29 +1701,55 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
 
 .footer-inner {
   padding: var(--space-10) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+/* Sign-off: the brand earns the display face one last time. */
+.footer-signoff { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.footer-wordmark {
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-size: var(--text-6xl);
+  line-height: 1;
+  color: var(--cream);
+}
+
+.footer-locale {
+  font-family: var(--sans);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide-caps);
+  color: var(--gold-soft);
+}
+
+/* Three utility columns under a gold hairline. */
+.footer-cols {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: var(--space-6);
   align-items: start;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line-dark);
 }
 
-.footer-brand { display: flex; flex-direction: column; gap: var(--space-1); }
+.footer-col { display: flex; flex-direction: column; gap: var(--space-1); }
 
-.footer-brand strong {
+.footer-col__head {
+  margin: 0 0 var(--space-2);
   font-family: var(--sans);
-  font-size: var(--text-lg-2);
-  color: var(--white);
-}
-
-.footer-brand span {
-  font-size: var(--text-base);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide-caps);
   color: var(--gold-soft);
 }
 
 .footer-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-5);
+  flex-direction: column;
   font-family: var(--sans);
 }
 
@@ -1739,6 +1765,25 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
 
 .footer-links a:hover { text-decoration: underline; }
 
+/* Listen & follow: real brand marks, never recolored. */
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+}
+
+.footer-social a { display: inline-flex; align-items: center; }
+
+.footer-social .brand-icon { width: var(--space-5); height: var(--space-5); }
+
+.footer-col__note {
+  margin: var(--space-1) 0 0;
+  font-family: var(--serif);
+  font-size: var(--text-sm-md);
+  color: var(--gold-soft);
+}
+
 .footer-contact p { margin: 0 0 var(--space-1); font-size: var(--text-base); }
 
 .footer-contact a {
@@ -1748,6 +1793,42 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
   color: var(--gold);
   font-weight: var(--weight-bold);
 }
+
+.footer-reassure {
+  font-family: var(--serif);
+  font-size: var(--text-sm-md);
+  color: var(--gold-soft);
+}
+
+/* Baseline strip: copyright + back-to-top, under a second hairline. */
+.footer-baseline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-dark);
+  font-family: var(--sans);
+  font-size: var(--text-sm-md);
+}
+
+.footer-copyright { color: var(--gold-soft); }
+
+.footer-totop {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  color: var(--gold);
+  font-family: var(--sans);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+}
+
+.footer-totop .icon { transform: rotate(180deg); font-size: var(--text-base); }
+
+.footer-totop:hover { text-decoration: underline; }
 
 /* Responsive */
 @media (max-width: 1000px) {
@@ -1977,7 +2058,7 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
   .gallery-grid,
   .community-grid,
   .social-grid,
-  .footer-inner {
+  .footer-cols {
     grid-template-columns: 1fr;
   }
 
@@ -2037,6 +2118,10 @@ body.nav-open .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-1) var(--space-4);
   }
+
+  .footer-wordmark { font-size: var(--text-5xl); }
+
+  .footer-baseline { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 
   .about-inner,
   .booking-inner {
