@@ -6,15 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Single-page static marketing site for DJ Lee & Voices of Judah (gospel ministry, Gary, Indiana). All site files live under `public/`: `public/index.html`, `public/assets/css/styles.css`, `public/assets/js/site.js`. No package manager, no framework, no build step, no dependencies. Must remain openable via `file://` (open `public/index.html` directly) as well as served over HTTP.
 
-The `public/` directory exists so Cloudflare Workers Static Assets can deploy the site root as-is via `wrangler.jsonc` at the repo root, without uploading repo metadata (docs, scripts, agent notes).
+The `public/` directory exists so Cloudflare Workers Static Assets can deploy the site root as-is via `wrangler.jsonc` at the repo root, without uploading repo metadata (docs, scripts, agent notes). A thin Worker (`src/worker.js`) serves those assets and adds exactly one dynamic route — `POST /api/booking` (see **Booking flow**).
 
 `AGENTS.md` is the existing contributor brief; this file complements it with the architectural detail Claude needs to be productive.
 
 ## Commands
 
 - `node scripts/check-site.mjs` — static contract validation. Run after **every** change to HTML/CSS/JS/media. Exits non-zero on any failure; the rules it enforces are documented below.
-- `python3 -m http.server 8080 -d public` — local server at `http://localhost:8080/`. Use for browser verification of nav/focus/details/booking behavior. The `-d public` flag is required so that URL paths like `/assets/...` resolve correctly.
-- `npx wrangler deploy` — deploy `public/` to Cloudflare Workers Static Assets. Configuration lives in `wrangler.jsonc` at the repo root; no `package.json` is required.
+- `python3 -m http.server 8080 -d public` — static local server at `http://localhost:8080/`. Good for nav/focus/details verification. Note: it does **not** run the Worker, so `POST /api/booking` 404s and the booking form exercises only its mailto fallback.
+- `npx wrangler dev` — run the Worker + `public/` assets together (default `http://localhost:8787/`); the only way to exercise the real `/api/booking` endpoint locally. `npx wrangler tail` streams production Worker logs.
+- `npx wrangler deploy` — deploy the Worker (`src/worker.js`) **and** `public/` (Static Assets, via the `ASSETS` binding) to Cloudflare. Config is `wrangler.jsonc` at the repo root; no `package.json` is required.
 
 There are no unit tests, no linter, no formatter. `check-site.mjs` is the only automated gate.
 
@@ -36,13 +37,20 @@ When adding required content or layout invariants, **add the corresponding check
 
 - `public/index.html` is the single source of structure. All section IDs (`#top`, `#services`, `#events`, `#past-performances`, `#music`, `#about`, `#testimonials`, `#social`, `#gallery`, `#booking`) are referenced by both the nav and the JS hash handler.
 - `public/assets/css/styles.css` declares the design system in `:root` custom properties (`--ink`, `--red`, `--gold`, `--cream`, `--wood`, plus `--display`/`--sans`/`--serif` font stacks). Theme: "Documentary Revival" — dark stage base, revival red, gospel gold, sanctuary cream. Mobile breakpoint is `@media (max-width: 760px)`.
-- `public/assets/js/site.js` has exactly three responsibilities: (a) mobile nav toggle with focus trap, Escape-to-close, and click-outside-link-to-close; (b) `<details>` auto-expand when its `id` matches `window.location.hash` (also runs on `hashchange` and same-page anchor clicks); (c) booking form `submit` handler that builds a `mailto:V.O.J@icloud.com` URL, sets a status message, mirrors the payload to `localStorage` under `djlee:lastBooking`, and navigates to the mailto. There is no server, no fetch, no analytics.
+- `public/assets/js/site.js` has exactly three responsibilities: (a) mobile nav toggle with focus trap, Escape-to-close, and click-outside-link-to-close; (b) `<details>` auto-expand when its `id` matches `window.location.hash` (also runs on `hashchange` and same-page anchor clicks); (c) booking form `submit` handler that validates natively, `POST`s the `FormData` to `/api/booking` via `fetch`, surfaces the Worker's status message, and on a network/Worker failure falls back to a `mailto` handoff plus a copy-details button. It never writes `localStorage` (the contract forbids it). No analytics.
 
 Inside the HTML, asset references use site-root-relative paths (`assets/css/styles.css`, `assets/media/foo.jpg`) — those resolve correctly when `public/` is the served root or when `public/index.html` is opened via `file://`. Do not introduce `/public/` into any URL inside the HTML.
 
+The only server code is `src/worker.js` (a Cloudflare Worker); `wrangler.jsonc` binds it to the static `ASSETS` and the `send_email` (`BOOKING_EMAIL`) binding. See **Booking flow**.
+
 ### Booking flow
 
-The booking form is mailto-based. `public/assets/js/site.js:96-156` collects fields, validates required keys (`name`, `email`, `phone`, `eventType`, `eventDate`, `eventTime`, `location`), constructs a structured email body, and hands off via `window.location.href = mailtoUrl`. Inbox is hard-coded as `V.O.J@icloud.com` (`BOOKING_INBOX` constant). The `localStorage` write is best-effort and wrapped in try/catch — do not rely on it.
+The form `POST`s to a Cloudflare Worker — it is **not** mailto-first; the mailto is only a failure fallback. (`<form ... action="/api/booking" method="post" data-booking-form>`.)
+
+- **Client** (`public/assets/js/site.js`): validates via the Constraint Validation API (with a past-date guard computed in `America/Chicago`), then `fetch`es `POST /api/booking` with the raw `FormData` and `Accept: application/json`. Success → status message + `form.reset()`; `400` → shows the Worker's field message; a thrown/`5xx`/offline error → `openBookingMailto()`, a `mailto:` to both inboxes plus a clipboard copy-details button (`[data-booking-copy]`). It never touches `localStorage`.
+- **Worker** (`src/worker.js`): `fetch()` routes `/api/booking` to `handleBookingRequest` and sends everything else to `env.ASSETS.fetch` (the static site). The handler enforces POST + same-origin + `Content-Length ≤ 16 KB`, silently 200s honeypot `website` hits, re-validates every field server-side, then emails each recipient through the `cloudflare:email` `EmailMessage` (`env.BOOKING_EMAIL.send`, fanned out with `Promise.all`). It content-negotiates the reply — JSON for the `fetch`, a full rendered HTML confirmation page for a no-JS form post — so booking still works with JavaScript disabled.
+- **Config** (`wrangler.jsonc`): the `send_email` binding `BOOKING_EMAIL` must list every recipient in `allowed_destination_addresses`; vars `BOOKING_FROM` (default `booking@thevoicesofjudah.com`) and `BOOKING_TO` (comma-separated; default `V.O.J@icloud.com,admin@thevoicesofjudah.com`). The same defaults are hard-coded in `worker.js`, and both inboxes are mirrored client-side as `BOOKING_INBOXES` in `site.js`.
+- `check-site.mjs` also gates `src/worker.js` and `wrangler.jsonc` (the `EmailMessage` import, the `/api/booking` route, the 16 KB body cap, past-date rejection, and both recipients) — keep those checks in sync when you change booking.
 
 ### Content provenance
 
@@ -50,8 +58,8 @@ The booking form is mailto-based. `public/assets/js/site.js:96-156` collects fie
 
 ## Working rules
 
-- Keep the site static. Do not introduce a package manifest, framework, or build step unless the user explicitly asks for one.
+- Keep the **front-end** static (`public/` is hand-written HTML/CSS/JS, no framework or build step). The lone server-side exception is `src/worker.js`, the booking Worker. Do not introduce a package manifest, framework, or bundler unless the user explicitly asks for one.
 - Use real photography from `public/assets/media/`. Do not introduce placeholder images, stock art, or generated imagery.
 - Do not present past events as upcoming relative to the current date. The "Past performances" section is intentionally distinct from "Upcoming Events," which currently displays a "No upcoming public events at the moment" state.
 - Two-space indentation across HTML/CSS/JS. BEM-like class naming (`event-card__status`, `hero-photo-accent--portrait`).
-- After any change, run `node scripts/check-site.mjs`. For nav, focus, details-expansion, or booking changes, also verify in a browser (`python3 -m http.server 8080`).
+- After any change, run `node scripts/check-site.mjs`. Verify nav/focus/details in a browser (`python3 -m http.server 8080`); for **booking** changes use `npx wrangler dev` instead, so the real `/api/booking` Worker runs (the python server only shows the mailto fallback).
