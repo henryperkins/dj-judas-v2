@@ -18,6 +18,8 @@ Short name: DJ Lee & VOJ
 
 Location: Gary, Indiana; Northwest Indiana / Chicagoland
 
+> Footer display note: the footer locale line intentionally reads "Chicago, IL (Midwest)" — the broader metro framing, for reach — and the footer copyright reads "Chicago, IL". Gary, Indiana stays the canonical base everywhere else (About copy and the brand facts below). Do not "correct" the footer back to Gary.
+
 Ministry type: Gospel music ministry, gospel DJ, and vocal ensemble
 
 Taglines and short positioning lines:
